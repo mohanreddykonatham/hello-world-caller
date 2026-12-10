@@ -1,10 +1,12 @@
-name: Repo B - Call Hello World from Repo A
+name: Call Say Hello Action
 
 on:
   workflow_dispatch:
 
 jobs:
-  call-library:
-    uses: mohanreddykonatham/hello-world/.github/workflows/reusable-hello.yml@main
-    with:
-      caller_name: 'hello-world-caller'
+  greet:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: mohanreddykonatham/hello-world/say-hello@main
+        with:
+          caller-name: hello-world-caller
